@@ -178,7 +178,6 @@ class HDGreenline : HDCellWeapon
 				sb.DrawImage("RDLNSGHT", (0, ScaledYOffset) + bob2 * 3, sb.DI_SCREEN_CENTER | sb.DI_ITEM_CENTER, alpha: 0.8 - DotOffset * 0.12);
 			}
 		}
-
 	}
 
 	private action void A_CheckOverheat()
