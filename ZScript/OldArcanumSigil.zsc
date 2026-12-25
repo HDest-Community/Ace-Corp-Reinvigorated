@@ -50,8 +50,8 @@ class OldArcanumSigil : HDActor abstract
 	{
 		if (oldarcanum_debug)
 		{
-			AceCore.DrawCollisionBox(self);
-			AceCore.DrawXYZ(self);
+			HDCore.DrawCollisionBox(self);
+			HDCore.DrawXYZ(self);
 		}
 
 		if (HasTriggered && ReactionTime <= 0 || !HasTriggered && GetAge() >= 35 * 30)
@@ -159,8 +159,13 @@ class OldArcanumRuneSlot : Actor
 	void ActivateRune(Actor activator)
 	{
 		let Sigil = OldArcanumSigil(master);
-		if (IsDisappearing || !Sigil || Sigil.HasTriggered || Sigil.SigilType == OldArcanumSpell.SType_SelfOrMass && Sigil.Distance2D(activator) > Sigil.Radius || Sigil.SigilType == OldArcanumSpell.SType_Targeted && activator.AbsAngle(angle, activator.AngleTo(self)) > 60)
-		{
+		if (
+			IsDisappearing
+			|| !Sigil
+			|| Sigil.HasTriggered
+			|| (Sigil.SigilType == OldArcanumSpell.SType_SelfOrMass && Sigil.Distance2D(activator) > Sigil.Radius)
+			|| (Sigil.SigilType == OldArcanumSpell.SType_Targeted && HDCore.getFacingAngle(activator) dot HDCore.getFacingAngle(self) < 0)
+		) {
 			return;
 		}
 
@@ -187,7 +192,7 @@ class OldArcanumRuneSlot : Actor
 	{
 		if (oldarcanum_debug)
 		{
-			AceCore.DrawCollisionBox(self);
+			HDCore.DrawCollisionBox(self);
 		}
 
 		let Sigil = OldArcanumSigil(master);

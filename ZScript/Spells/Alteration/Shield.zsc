@@ -55,7 +55,7 @@ class OldShieldSigil : OldArcanumSigil
 			sv.z += trgt.height / 2;
 			Spark.vel = (sv / 50.0);
 		}
-		trgt.A_GiveInventory("OldArcanumShield");
+		HDF.Give(trgt, "OldArcanumShield");
 		let Shield = OldArcanumShield(trgt.FindInventory("OldArcanumShield"));
 		Shield.MaxAmount = 0; // [Ace] This is so that the shield gets destroyed when it depletes.
 		Shield.Stamina = OldShieldSpell.ShieldPerLevel * SigilLevel * 2;

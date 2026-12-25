@@ -16,7 +16,7 @@ class OldDisplacementSigil : OldArcanumSigil
 	override void ActivateSelfOrMass()
 	{
 		PlayCastSound(self, "Arcanum/Alteration/Displacement/Start");
-		master.A_GiveInventory("OldDisplacementSpellPower");
+		HDF.Give(master, "OldDisplacementSpellPower");
 	}
 
 	override void InitRuneSlots()

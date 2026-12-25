@@ -89,7 +89,7 @@ class OldStoneFleshEffect : Powerup
 		EffectTics = min(EffectTics, 35 * 60 * (2 + 1 * Level));
 		if (owner)
 		{
-			owner.A_GiveInventory("HDFireDouse", 20);
+			HDF.Give(owner, "HDFireDouse", 20);
 		}
 
 		Super.DoEffect();

@@ -24,7 +24,7 @@ class OldHasteSigil : OldArcanumSigil
 			{
 				for (int i = 0; i < SigilLevel; ++i)
 				{
-					plr.A_GiveInventory("OldHasteEffect");
+					HDF.give(plr, "OldHasteEffect");
 					let Effect = OldHasteEffect(plr.FindInventory("OldHasteEffect"));
 					Effect.Level = SigilLevel;
 				}

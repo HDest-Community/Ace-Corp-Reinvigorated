@@ -184,7 +184,11 @@ class OldArcanumBarrier : Actor
 		}
 		A_Stop();
 
-		//AceCore.DrawXYZ(self);
+		if(oldarcanum_debug)
+		{
+			HDCore.DrawCollisionBox(self);
+			HDCore.DrawXYZ(self);
+		}
 
 		Super.Tick();
 	}
