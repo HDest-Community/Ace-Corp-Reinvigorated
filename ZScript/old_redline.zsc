@@ -81,7 +81,7 @@ class HDGreenline : HDCellWeapon
 		return 142
 		+ (WeaponStatus[RDProp_Battery] >= 0 ? ENC_BATTERY_LOADED : 0);
 	}
-	override string, double GetPickupSprite() { return "RDSGZ0", 1.0; }
+	override string, double GetPickupSprite() { return "GDSGZ0", 1.0; }
 	override void InitializeWepStats(bool idfa)
 	{
 		WeaponStatus[RDProp_Battery] = 20;
@@ -175,7 +175,7 @@ class HDGreenline : HDCellWeapon
 			double DotOffset = max(abs(bob2.x), abs(bob2.y));
 			if (DotOffset < 20)
 			{
-				sb.DrawImage("RDLNSGHT", (0, ScaledYOffset) + bob2 * 3, sb.DI_SCREEN_CENTER | sb.DI_ITEM_CENTER, alpha: 0.8 - DotOffset * 0.12);
+				sb.DrawImage("GDLNSGHT", (0, ScaledYOffset) + bob2 * 3, sb.DI_SCREEN_CENTER | sb.DI_ITEM_CENTER, alpha: 0.8 - DotOffset * 0.12);
 			}
 		}
 	}
@@ -234,7 +234,7 @@ class HDGreenline : HDCellWeapon
 		HDWeapon.BarrelSize 35, 1.5, 2;
 		Scale 0.6;
 		Tag "$TAG_GREENLINE";
-		HDWeapon.Refid "gdl";
+		HDWeapon.Refid "gln";
         
         HDWeapon.loadoutcodes "
 			\cusink - 0/1, Adds a Heat Sink for faster heat dissipation.
@@ -246,11 +246,11 @@ class HDGreenline : HDCellWeapon
 	States
 	{
 		Spawn:
-			RDSG Z 0;
+			GDSG Z 0;
 			#### Z -1;
 			Stop;
 		Ready:
-			RDSG A 0;
+			GDSG A 0;
 			#### A 1
 			{
 				int charges = invoker.WeaponStatus[RDProp_Charges];
@@ -313,11 +313,11 @@ class HDGreenline : HDCellWeapon
 			}
 			Goto ReadyEnd;
 		Select0:
-			RDSG A 0;
+			GDSG A 0;
 			#### A 0;
 			Goto Select0Big;
 		Deselect0:
-			RDSG A 0;
+			GDSG A 0;
 			#### A 0
 			{
 				invoker.LockonTrigger = 0;
@@ -543,7 +543,7 @@ class GreenlineRayImpact : HDActor
 				for (int i = 0; i < 30; ++i)
 				{
 					double pitch = frandom(-85.0, 85.0);
-					A_SpawnParticle(0xFF1111, SPF_RELATIVE | SPF_FULLBRIGHT, random(10, 20), random(6, 9), random(0, 359), random(0, 4), 0, 0, random(1, 5) * cos(pitch), 0, random(1, 5) * sin(pitch), 0, 0, -0.5);
+					A_SpawnParticle(0x88FF11, SPF_RELATIVE | SPF_FULLBRIGHT, random(10, 20), random(6, 9), random(0, 359), random(0, 4), 0, 0, random(1, 5) * cos(pitch), 0, random(1, 5) * sin(pitch), 0, 0, -0.5);
 				}
 			}
 			Stop;
@@ -556,7 +556,7 @@ class GreenlineRaySegment : Actor
 	{
 		for (int i = 0; i < 2; ++i)
 		{
-			A_SpawnParticle(0xFF3333, SPF_RELATIVE | SPF_FULLBRIGHT, random(25, 40), frandom(0.5, 1.5), 0,random(-10, 10), 0, 0,
+			A_SpawnParticle(0x99FF33, SPF_RELATIVE | SPF_FULLBRIGHT, random(25, 40), frandom(0.5, 1.5), 0,random(-10, 10), 0, 0,
 				frandom(-0.20, 0.20), frandom(-0.20, 0.20), frandom(-0.20, 0.20),
 				frandom(-0.02, 0.02), frandom(-0.02, 0.02), frandom(-0.02, 0.02));
 		}
@@ -581,7 +581,7 @@ class GreenlineRaySegment : Actor
 	States
 	{
 		Spawn:
-			RDLR A 1 Bright A_FadeOut(0.1);
+			GDLR A 1 Bright A_FadeOut(0.1);
 			Loop;
 	}
 }
@@ -599,7 +599,7 @@ class GreenlineLockon : Actor
 	States
 	{
 		Spawn:
-			RDLK A 1
+			GDLK A 1
 			{
 				let wpn = HDGreenline(master);
 				if (!HDGreenline.IsValidTarget(wpn, target) || wpn.LockedTargets.Find(target) == wpn.LockedTargets.Size())

@@ -287,4 +287,198 @@ Sprite "ARBRB0", 130, 150
 	}
 }
 
+Sprite "GDNGA0", 97, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "GRNNGA0", 0, 0
+}
+
+Sprite "GDNGB0", 123, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "GRNNGB0", 0, 0
+}
+
+Sprite "GDNGC0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -98, -105
+	Patch "GRNNGC0", 0, 0
+}
+
+Sprite "GDNGD0", 112, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -106
+	Patch "GRNNGD0", 0, 0
+}
+
+Sprite "GDNGE0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -107
+	Patch "GRNNGE0", 0, 0
+}
+
+Sprite "GDNGF0", 97, 89
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -97
+	Patch "GRNNGF0", 0, 0
+}
+
+Sprite "GDSGA0", 97, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "GRNSGA0", 0, 0
+}
+
+Sprite "GDSGB0", 123, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "GRNSGB0", 0, 0
+}
+
+Sprite "GDSGC0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -98, -105
+	Patch "GRNSGC0", 0, 0
+}
+
+Sprite "GDSGD0", 112, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -106
+	Patch "GRNSGD0", 0, 0
+}
+
+Sprite "GDSGE0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -107
+	Patch "GRNSGE0", 0, 0
+}
+
+Sprite "GDSGF0", 97, 89
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -97
+	Patch "GRNSGF0", 0, 0
+}
+
+//
+
+Sprite "BDNGA0", 97, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "BRNNGA0", 0, 0
+}
+
+Sprite "BDNGB0", 123, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "BRNNGB0", 0, 0
+}
+
+Sprite "BDNGC0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -98, -105
+	Patch "BRNNGC0", 0, 0
+}
+
+Sprite "BDNGD0", 112, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -106
+	Patch "BRNNGD0", 0, 0
+}
+
+Sprite "BDNGE0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -107
+	Patch "BRNNGE0", 0, 0
+}
+
+Sprite "BDNGF0", 97, 89
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -97
+	Patch "BRNNGF0", 0, 0
+}
+
+Sprite "BDSGA0", 97, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "BRNSGA0", 0, 0
+}
+
+Sprite "BDSGB0", 123, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -104
+	Patch "BRNSGB0", 0, 0
+}
+
+Sprite "BDSGC0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -98, -105
+	Patch "BRNSGC0", 0, 0
+}
+
+Sprite "BDSGD0", 112, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -106
+	Patch "BRNSGD0", 0, 0
+}
+
+Sprite "BDSGE0", 117, 82
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -99, -107
+	Patch "BRNSGE0", 0, 0
+}
+
+Sprite "BDSGF0", 97, 89
+{
+	XScale 0.900
+	YScale 1.100
+	Offset -97, -97
+	Patch "BRNSGF0", 0, 0
+}
+
 // End of texture definitions
