@@ -38,9 +38,9 @@ class HDOldTeleporter : HDWeaponGrabber
 
     override string GetHelpText()
     {
-        return WEPHELP_FIRE.."  Teleport to nearest rift\n"
-        ..WEPHELP_ALTFIRE.."  Teleport to farthest rift\n"
-        ..WEPHELP_FIREMODE.."  Grab/drag";
+        return LWPHELP_FIRE..Stringtable.Localize("$OTP_HELPTEXT1")
+        ..LWPHELP_ALTFIRE..Stringtable.Localize("$OTP_HELPTEXT2")
+        ..LWPHELP_FIREMODE..Stringtable.Localize("$OTP_HELPTEXT3");
     }
 
     override bool AddSpareWeapon(actor newowner) { return AddSpareWeaponRegular(newowner); }
@@ -87,7 +87,7 @@ class HDOldTeleporter : HDWeaponGrabber
         }
         else
         {
-            plr.A_Log("Destination is blocked. Force-closing rift.", true);
+            plr.A_Log(Stringtable.Localize("$OTP_BLOCKED"), true);
             Rift.Destroy();
         }
 
@@ -105,8 +105,8 @@ class HDOldTeleporter : HDWeaponGrabber
         +HDWEAPON.FITSINBACKPACK
         HDWeapon.RefID "otp";
         Inventory.Icon "TPRTZ0";
-        Inventory.PickupMessage "Picked up a portable teleporter.";
-        Tag "Portable Teleporter";
+        Inventory.PickupMessage "$OTP_PICKUP";
+        Tag "$OTP_TAG";
     }
 
     States
@@ -195,7 +195,7 @@ class HDOldTeleporterRift : Actor
                 A_StartSound("world/tbfar", 14);
                 A_StartSound("world/explode", 15);
 
-                A_Log(String.Format("A rift in space was opened near (%i, %i, %i).", pos.x, pos.y, pos.z));
+                A_Log(String.Format(Stringtable.Localize("$ORG_RIFT"), pos.x, pos.y, pos.z));
                 bNOINTERACTION = true;
                 A_Stop();
                 Active = true;
@@ -284,7 +284,7 @@ class HDRiftGrenades : HDGrenadethrower
         Weapon.SelectionOrder 1010;
         Weapon.SlotPriority 0.1;
         Weapon.SlotNumber 0;
-        Tag "Rift Grenades";
+        Tag "$ORG_TAG";
         HDGrenadeThrower.AmmoType "HDRiftGrenadeAmmo";
         HDGrenadeThrower.ThrowType "HDRiftGrenade";
         HDGrenadeThrower.SpoonType "DoomBuilderCamera";
@@ -295,11 +295,11 @@ class HDRiftGrenades : HDGrenadethrower
     {
         if (WeaponStatus[0] & FRAGF_SPOONOFF)
         {
-            return WEPHELP_FIRE.."  Wind up, release to throw";
+            return LWPHELP_FIRE..Stringtable.Localize("$ORG_HELPTEXT1");
         }
-        return WEPHELP_FIRE.."  Twist top/wind up (release to throw)\n"
-        ..WEPHELP_ALTFIRE.."  Twist top, again to arm grenade\n"
-        ..WEPHELP_RELOAD.."  Abort/untwist top\n";
+        return LWPHELP_FIRE..Stringtable.Localize("$ORG_HELPTEXT2")
+        ..LWPHELP_ALTFIRE..Stringtable.Localize("$ORG_HELPTEXT3")
+        ..LWPHELP_RELOAD..Stringtable.Localize("$ORG_HELPTEXT4");
     }
     
     override string, double GetPickupSprite() { return "RFTGA0", 0.7; }
@@ -349,7 +349,7 @@ class HDRiftGrenadeRoller : HDFragGrenadeRoller
     Default
     {
         Scale 0.5;
-        Obituary "%k's rift blew a hole in %o.";
+        Obituary "$ORG_OB";
         Mass 50;
         +ROLLSPRITE
         +ROLLCENTER
@@ -408,7 +408,7 @@ class HDRiftGrenade : HDFragGrenade
     Default
     {
         Scale 0.5;
-        Obituary "%k tried to telefrag %o. Unfortunately, that's not how telefragging works.";
+        Obituary "$RIFT_OBITUARY";
         HDFragGrenade.RollerType "HDRiftGrenadeRoller";
         Mass 50;
         +ROLLSPRITE
@@ -445,13 +445,13 @@ class HDRiftGrenadeAmmo : HDAmmo
 
     Default
     {
-        Tag "Rift Grenade";
+        Tag "$ORG_TAG";
         HDPickup.Bulk 25;
         Inventory.MaxAmount 20;
         Scale 0.4;
         Inventory.Icon "RFTGA0";
         HDPickup.RefID "rtg";
-        Inventory.PickupMessage "Picked up a rift grenade.";
+        Inventory.PickupMessage "$ORG_PICKUP";
         Inventory.PickupSound "weapons/pocket";
         +INVENTORY.KEEPDEPLETED
     }

@@ -1,4 +1,4 @@
-
+// Hate this thing. Why did I bring you back into this god forsaken world. You're so UGLY. - [Ted]
 class HDOldMajestic : HDHandgun
 {
 	enum MajesticFlags
@@ -88,19 +88,16 @@ class HDOldMajestic : HDHandgun
 
 	override string GetHelpText()
 	{
-		return LWPHELP_FIRE.." (hold)  Shoot/Charge\n"
-		..LWPHELP_ALTFIRE.."  Cancel charging\n"
-		..LWPHELP_FIREMODE.."  Quick-Swap (if available)\n"
-		..LWPHELP_RELOAD.."  Reload mag\n"
-		..LWPHELP_ALTRELOAD.."  Reload battery\n"
-		.."("..LWPHELP_USE..")+"..LWPHELP_UNLOAD.."  Unload mag/battery\n"
+		LocalizeHelp();
+		return 
+		LWPHELP_FIRE..Stringtable.Localize("$OMJST_HELPTEXT_1")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$OMJST_HELPTEXT_2")
+		..LWPHELP_FIREMODE..Stringtable.Localize("$OMJST_HELPTEXT_3")
+		..LWPHELP_RELOAD..Stringtable.Localize("$OMJST_HELPTEXT_4")
+		..LWPHELP_ALTRELOAD..Stringtable.Localize("$OMJST_HELPTEXT_5")
+		.."("..LWPHELP_USE..")+"..LWPHELP_UNLOAD..Stringtable.Localize("$OMJST_HELPTEXT_6")
 		..LWPHELP_MAGMANAGER
 		..LWPHELP_UNLOADUNLOAD;
-	}
-
-	override string PickupMessage()
-	{
-		return String.Format("You got the 'Majestic' railgun revolver.");
 	}
 
 	override void DrawHUDStuff(HDStatusBar sb, HDWeapon hdw, HDPlayerPawn hpl)
@@ -188,6 +185,7 @@ class HDOldMajestic : HDHandgun
 		HDWeapon.BarrelSize 13, 0.35, 0.5;
 		Scale 0.2;
 		Tag "$TAG_MODEST";
+		inventory.pickupmessage "$PICKUP_MODEST";
 		HDWeapon.Refid "omj";
 	}
 
@@ -589,7 +587,7 @@ class HDOldMajesticMag : HDMagAmmo
 		HDMagAmmo.RoundBulk ENC_50SW_LOADED;
 		HDMagAmmo.MagBulk EncMagEmpty;
 		Tag "$TAG_MODESTMAG";
-		Inventory.PickupMessage "Picked up a Majestic magazine.";
+		Inventory.PickupMessage "$PICKUP_MODESTMAG";
 		HDPickup.RefId "ojm";
 		Scale 0.30;
 	}

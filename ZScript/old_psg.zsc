@@ -25,12 +25,13 @@ class HDOldPersonalShieldGenerator : HDWeapon
 	override string, double GetPickupSprite() { return GetBatteriesLoaded(1) > 0 && Enabled ? "PZGND0" : "PZGNA0", 0.2; }
 	override string GetHelpText()
 	{
-		string BaseString = LWPHELP_RELOAD.."  Reload battery\n"
-		..LWPHELP_UNLOAD.."  Unload battery\n"
-		..LWPHELP_FIRE.." or "..LWPHELP_ALTFIRE.."  Allocate points\n"
-		..LWPHELP_FIREMODE.."+"..LWPHELP_FIRE.." or "..LWPHELP_ALTFIRE.."  Cycle selection\n"
-		..LWPHELP_ZOOM.."  Toggle on/off";
-		return BaseString;
+		LocalizeHelp();
+		return 
+		LWPHELP_RELOAD..Stringtable.Localize("$PZG_HELPTEXT1")
+		..LWPHELP_UNLOAD..Stringtable.Localize("$PZG_HELPTEXT2")
+		..LWPHELP_FIRE..Stringtable.Localize("$PZG_HELPTEXT3")..LWPHELP_ALTFIRE..Stringtable.Localize("$PZG_HELPTEXT4")
+		..LWPHELP_FIREMODE..Stringtable.Localize("$PZG_HELPTEXT5")..LWPHELP_FIRE..Stringtable.Localize("$PZG_HELPTEXT3")..LWPHELP_ALTFIRE..Stringtable.Localize("$PZG_HELPTEXT6")
+		..LWPHELP_ZOOM..Stringtable.Localize("$PZG_HELPTEXT7");
 	}
 	override double WeaponBulk()
 	{
@@ -240,15 +241,14 @@ class HDOldPersonalShieldGenerator : HDWeapon
 		-HDWEAPON.DROPTRANSLATION
 		Inventory.Icon "PZGNA0";
 		Inventory.PickupSound "weapons/pocket";
-		Inventory.PickupMessage "You picked up a personal shield generator.";
+		Inventory.PickupMessage "$PICKUP_PZG";
 		Tag "$TAG_PZG";
 		HDWeapon.RefId "pzg";
 		Scale 0.35;
         
         HDWeapon.loadoutcodes "
 			\cuenergy - 0-6, Sets the amount of unallocated energy to start with.
-			\cunoenergy - 0/1, Starts the Shield Generator with no energy.
-		";
+			\cunoenergy - 0/1, Starts the Shield Generator with no energy.";
 	}
 
 	States

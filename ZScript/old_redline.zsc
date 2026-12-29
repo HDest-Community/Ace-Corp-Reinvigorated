@@ -103,18 +103,18 @@ class HDGreenline : HDCellWeapon
 
 	override string GetHelpText()
 	{
-		return LWPHELP_FIRE.."  Shoot (hold to lock-on)\n"
-		..LWPHELP_ALTFIRE.."  Work the bolt\n"
-		..LWPHELP_ALTFIRE.." (hold)+"..LWPHELP_RELOAD.."  Load/Unload battery\n"
-		..LWPHELP_ALTFIRE.." (hold)+"..LWPHELP_UNLOAD.."  Unload battery";
+		return LWPHELP_FIRE..Stringtable.Localize("$HELPTEXT_GREENLINE1")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$HELPTEXT_BLUELINE2")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$HELPTEXT_BLUELINE3")..LWPHELP_RELOAD..Stringtable.Localize("$HELPTEXT_BLUELINE4")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$HELPTEXT_BLUELINE3")..LWPHELP_UNLOAD..Stringtable.Localize("$HELPTEXT_BLUELINE5");
 	}
 
 	override string PickupMessage()
 	{
-		string capStr = WeaponStatus[RDProp_Flags] & RDF_Capacitor ? "high-capacity " : "";
-		string sinkStr = WeaponStatus[RDProp_Flags] & RDF_HeatSink ? "heat-sinked " : "";
-		string lockStr = WeaponStatus[RDProp_Flags] & RDF_LockOn ? " with lock-on capabilities" : "";
-		return String.Format("You got the %s%sRDL-N3 'Greenline' bolt-action thermal lance%s. Delightfully off-brand!", capStr, sinkStr, lockStr);
+		string capStr = WeaponStatus[RDProp_Flags] & RDF_Capacitor ? Stringtable.Localize("$PICKUP_GREENLINE2") : "";
+		string sinkStr = WeaponStatus[RDProp_Flags] & RDF_HeatSink ? Stringtable.Localize("$PICKUP_GREENLINE3") : "";
+		string lockStr = WeaponStatus[RDProp_Flags] & RDF_LockOn ? Stringtable.Localize("$PICKUP_GREENLINE4") : "";
+		return String.Format(Stringtable.Localize("$PICKUP_GREENLINE1"), capStr, sinkStr, lockStr);
 	}
 
 	override void DrawHUDStuff(HDStatusBar sb, HDWeapon hdw, HDPlayerPawn hpl)
@@ -127,7 +127,7 @@ class HDGreenline : HDCellWeapon
 
 		if (hdw.WeaponStatus[RDProp_Flags] & RDF_Overheated)
 		{
-			sb.DrawString(sb.pNewSmallFont, "OVERHEAT", (-22, -24), sb.DI_TEXT_ALIGN_RIGHT | sb.DI_SCREEN_CENTER_BOTTOM, Font.CR_RED, scale: (0.5, 0.5));
+			sb.DrawString(sb.pNewSmallFont, Stringtable.Localize("$GREENLINE_OVERHEAT"), (-22, -24), sb.DI_TEXT_ALIGN_RIGHT | sb.DI_SCREEN_CENTER_BOTTOM, Font.CR_RED, scale: (0.5, 0.5));
 		}
 
 		int yoff = -6;

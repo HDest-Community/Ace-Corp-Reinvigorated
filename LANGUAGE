@@ -1,13 +1,89 @@
 [enu default]
 
-// Weapons
-TAG_GREENLINE = "RDL-N3 'Greenline' Thermal Lance";
-TAG_MODEST = "'Modest' railgun revolver";
+// Blueline
+TAG_BLUELINE = "RDL-N1 \'Blueline\' Thermal Lance";
 
+// first %s is high-capacity, second is resonating, third is heat-sinked - [Tavi] 
+PICKUP_BLUELINE1 = "You got the %s%s%sRDL-N1 \'Blueline\' bolt-action thermal lance. Truly an antique!";
+PICKUP_BLUELINE2 = "high-capacity ";
+PICKUP_BLUELINE3 = "resonating ";
+PICKUP_BLUELINE4 = "heat-sinked ";
+
+HELPTEXT_BLUELINE1 = "  Shoot\n";
+HELPTEXT_BLUELINE2 = "  Work the bolt\n";
+HELPTEXT_BLUELINE3 = " (hold)+";
+HELPTEXT_BLUELINE4 = "  Load/Unload battery\n";
+HELPTEXT_BLUELINE5 = "  Unload battery";
+
+BLUELINE_OVERHEAT = "OVERHEAT";
+
+// Greenline
+TAG_GREENLINE = "RDL-N2 \'Greenline\' Thermal Lance";
+
+// First is high-capacity, second is heat-sinked, third is lock-on capabilities. - [Tavi]
+PICKUP_GREENLINE1 = "You got the %s%sRDL-N2 'Greenline' bolt-action thermal lance%s. Delightfully off-brand!";
+PICKUP_GREENLINE2 = "high-capacity ";
+PICKUP_GREENLINE3 = "heat-sinked ";
+PICKUP_GREENLINE4 = " with lock-on capabilities";
+
+HELPTEXT_GREENLINE1 = "  Shoot (hold to lock-on)\n";
+
+GREENLINE_OVERHEAT = "OVERHEAT";
+
+// Old PSG
 TAG_PZG = "Perzonal Zhield Ghenerator";
-TAG_REARWARDMIRROR = "Hindsight Mirror";
+PICKUP_PZG = "You picked up a \'Perzonal Zhield Ghenerator\'. Hmm.";
 
+PZG_HELPTEXT1 = "  Reload battery\n";
+PZG_HELPTEXT2 = "  Unload battery\n";
+PZG_HELPTEXT3 = " or ";
+PZG_HELPTEXT4 = "  Allocate points\n";
+PZG_HELPTEXT5 = "+";
+PZG_HELPTEXT6 = "  Cycle selection\n";
+PZG_HELPTEXT7 = "  Toggle on/off";
+
+// Old Majestic that I regret porting. - [Tavi]
+TAG_MODEST = "'Modest' railgun revolver";
 TAG_MODESTMAG = "'Modest' magazine";
+
+PICKUP_MODEST = "You got the \'Modest\' railgun revolver!";
+PICKUP_MODESTMAG = "Picked up a \'Modest\' magazine.";
+
+OMJST_HELPTEXT_1 = " (hold)  Shoot/Charge\n";
+OMJST_HELPTEXT_2 = "  Cancel charging\n";
+OMJST_HELPTEXT_3 = "  Quick-Swap (if available)\n";
+OMJST_HELPTEXT_4 = "  Reload mag\n";
+OMJST_HELPTEXT_5 = "  Reload battery\n";
+OMJST_HELPTEXT_6 = "  Unload mag/battery\n";
+
+// Ass Inspector
+TAG_REARWARDMIRROR = "Hindsight Mirror";
+PICKUP_REARWARDMIRROR = "You picked up a legally dubious Hindsight Mirror. Despite everything, you're still lookin' good.";
+
+// Old Teleporter
+OTP_TAG = "Phor-tabel Tranz Locateur";
+OTP_PICKUP = "Picked up a \"Phor-tabel Tranz Locateur\". Dear god.";
+
+OTP_HELPTEXT1 = "  Teleport to nearest rift\n";
+OTP_HELPTEXT2 = "  Teleport to farthest rift\n";
+OTP_HELPTEXT3 = "  Grab/drag";
+
+OTP_BLOCKED = "Destination is blocked. Force-closing rift.";
+
+// Rift Grenades
+ORG_TAG = "RiF-T Granada";
+ORG_PICKUP = "Picked up a \"RiF-T Granada\". Seems safe enough.";
+
+// x, y then z for each %i - [Chei]
+ORG_RIFT = "A rift in space was opened near (%i, %i, %i).";
+
+ORG_HELPTEXT1 = "  Wind up, release to throw";
+ORG_HELPTEXT2 = "  Twist top/wind up (release to throw)\n";
+ORG_HELPTEXT3 = "  Twist top, again to arm grenade\n";
+ORG_HELPTEXT4 = "  Abort/untwist top\n";
+
+ORG_OBITUARY = "%k's rift blew a hole in %o.";
+RIFT_OBITUARY = "%k tried to telefrag %o. Unfortunately, that's not how telefragging works.";
 
 // Merchant
 ACRIV_CAT = "AceCorp";
@@ -19,7 +95,7 @@ ACRIVFLAVOR_HINDSIGHT = "Forethought not included.";
 
 ACRIVFLAVOR_MODESTMAG = "Not so Majestic now, aye?";
 
-// Impact Grenade
+// Rift Grenade
 MERCH_CAT_RIFTGRENADE           = "AceCorp";
 MERCH_TAG_RIFTGRENADE           = "Rift Grenade";
 MERCH_FLAVOR_RIFTGRENADE        = "Open god knows what wherever you please! Now only 84.99! Teleporter not included.";

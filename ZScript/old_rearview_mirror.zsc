@@ -45,7 +45,7 @@ class HDOldRearviewMirror : HDWeapon
         +HDWEAPON.FITSINBACKPACK
         Weapon.SelectionOrder 300;
         HDWeapon.BarrelSize 40, 1, 1;
-        Inventory.PickupMessage "You picked up a rearview mirror. Despite everything, you're still lookin' good.";
+        Inventory.PickupMessage "$PICKUP_REARWARDMIRROR";
         Inventory.PickupSound "weapons/pocket";
         Inventory.Icon "RVMGZ0";
         Scale 0.28;

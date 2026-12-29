@@ -163,18 +163,19 @@ class HDBlueline : HDCellWeapon
 
 	override string GetHelpText()
 	{
-		return LWPHELP_FIRE.."  Shoot\n"
-		..LWPHELP_ALTFIRE.."  Work the bolt\n"
-		..LWPHELP_ALTFIRE.." (hold)+"..LWPHELP_RELOAD.."  Load/Unload battery\n"
-		..LWPHELP_ALTFIRE.." (hold)+"..LWPHELP_UNLOAD.."  Unload battery";
+		LocalizeHelp();
+		return LWPHELP_FIRE..Stringtable.Localize("$HELPTEXT_BLUELINE1")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$HELPTEXT_BLUELINE2")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$HELPTEXT_BLUELINE3")..LWPHELP_RELOAD..Stringtable.Localize("$HELPTEXT_BLUELINE4")
+		..LWPHELP_ALTFIRE..Stringtable.Localize("$HELPTEXT_BLUELINE3")..LWPHELP_UNLOAD..Stringtable.Localize("$HELPTEXT_BLUELINE5");
 	}
 
 	override string PickupMessage()
 	{
-		string CapStr = WeaponStatus[BDProp_Flags] & BDF_Capacitor ? "high-capacity " : "";
-		string ResStr = WeaponStatus[BDProp_Flags] & BDF_Resonator ? "resonating " : "";
-		string SinkStr = WeaponStatus[BDProp_Flags] & BDF_HeatSink ? "heat-sinked " : "";
-		return String.Format("You got the %s%s%sRDL-N3 'Blueline' bolt-action thermal lance.", CapStr, ResStr, SinkStr);
+		string CapStr = WeaponStatus[BDProp_Flags] & BDF_Capacitor ? Stringtable.Localize("$PICKUP_BLUELINE4") : "";
+		string ResStr = WeaponStatus[BDProp_Flags] & BDF_Resonator ? Stringtable.Localize("$PICKUP_BLUELINE3") : "";
+		string SinkStr = WeaponStatus[BDProp_Flags] & BDF_HeatSink ? Stringtable.Localize("$PICKUP_BLUELINE2") : "";
+		return String.Format(Stringtable.Localize("$PICKUP_BLUELINE1"), CapStr, ResStr, SinkStr);
 	}
 
 	override void DrawHUDStuff(HDStatusBar sb, HDWeapon hdw, HDPlayerPawn hpl)
@@ -187,7 +188,7 @@ class HDBlueline : HDCellWeapon
 
 		if (hdw.WeaponStatus[BDProp_Flags] & BDF_Overheated)
 		{
-			sb.DrawString(sb.pNewSmallFont, "OVERHEAT", (-24, -25), sb.DI_TEXT_ALIGN_RIGHT | sb.DI_SCREEN_CENTER_BOTTOM, Font.CR_RED, scale: (0.5, 0.5));
+			sb.DrawString(sb.pNewSmallFont, Stringtable.Localize("$BLUELINE_OVERHEAT"), (-24, -25), sb.DI_TEXT_ALIGN_RIGHT | sb.DI_SCREEN_CENTER_BOTTOM, Font.CR_RED, scale: (0.5, 0.5));
 		}
 
 		bool NoEngine = hdw.WeaponStatus[BDProp_Flags] & BDF_Resonator;
@@ -349,15 +350,14 @@ class HDBlueline : HDCellWeapon
 		Weapon.SlotPriority 1.5;
 		HDWeapon.BarrelSize 35, 1.5, 2;
 		Scale 0.6;
-		Tag "RDL-N3 'Blueline' Thermal Lance";
+		Tag "$TAG_BLUELINE";
 		HDWeapon.Refid "bln";
 		
 		HDWeapon.loadoutcodes "
 			\cusink - 0/1, Adds a Heat Sink for faster heat dissipation.
 			\cucap - 0/1, Extra capacitance for an extra shot.
 			\curesonator - 0/1, Replaces the engine with a 3-shot resonator.
-			\cuscope - 0/1, Enables a long-range scope.
-		";
+			\cuscope - 0/1, Enables a long-range scope.";
 	}
 
 	States
